@@ -181,7 +181,6 @@ sdk/python/foundation-models/cohere/command_tools-langchain.ipynb @stewart-co @k
 /cli/jobs/pipelines/automl/image-multiclass-classification-fridge-items-pipeline/pipeline.yml @Azure/AI-Platform-Docs
 /cli/jobs/pipelines/automl/image-multilabel-classification-fridge-items-pipeline/pipeline.yml @Azure/AI-Platform-Docs
 /cli/jobs/pipelines/automl/image-object-detection-task-fridge-items-pipeline/pipeline.yml @Azure/AI-Platform-Docs
-/cli/jobs/pipelines/cifar-10/job.yml @Azure/AI-Platform-Docs
 /cli/jobs/pipelines/iris-batch-prediction-using-parallel/pipeline.yml @Azure/AI-Platform-Docs
 /cli/jobs/single-step/lightgbm/iris/job.yml @Azure/AI-Platform-Docs
 /cli/jobs/single-step/pytorch/cifar-distributed/job.yml @Azure/AI-Platform-Docs
