@@ -44,6 +44,8 @@ class WorkflowActionPinTests(unittest.TestCase):
         )
         generator = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(generator)
+        config = ConfigParser()
+        config.read(ROOT / "tutorials" / "notebooks_config.ini")
         name = "e2e-object-classification-distributed-pytorch"
         folder = "e2e-distributed-pytorch-image"
         with TemporaryDirectory() as directory:
@@ -64,7 +66,7 @@ class WorkflowActionPinTests(unittest.TestCase):
                     folder,
                     folder,
                     True,
-                    ConfigParser(),
+                    config,
                 )
             finally:
                 os.chdir(previous)
@@ -74,6 +76,8 @@ class WorkflowActionPinTests(unittest.TestCase):
             self.assertEqual(
                 action_references(generated), action_references(checked_in)
             )
+            self.assertIn('python-version: "3.11"', generated)
+            self.assertIn("runs-on: ubuntu-24.04", generated)
 
 
 if __name__ == "__main__":

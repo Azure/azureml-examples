@@ -8,7 +8,7 @@ on:
       - main
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: check out repo
       uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
