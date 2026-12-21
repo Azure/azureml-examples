@@ -124,6 +124,12 @@ def write_notebook_workflow(
         runs_on = "ubuntu-20.04"
     if "deploy-model" in name:
         workflow_sched = "0 */12 * * *"
+    runs_on = nb_config.get(section=name, option="RUNS_ON", fallback=runs_on)
+    python_version = nb_config.get(
+        section=name,
+        option="PYTHON_VERSION",
+        fallback="${{ vars.AZUREML_NOTEBOOKS_PYTHON_VERSION || '3.13' }}",
+    )
 
     workflow_yaml = f"""{READONLY_HEADER}
 name: tutorials-{classification}-{name}
@@ -158,15 +164,15 @@ jobs:
     runs-on: {runs_on}
     steps:
     - name: check out repo
-      uses: actions/checkout@v2
+      uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
     - name: setup python
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@e9aba2c848f5ebd159c070c61ea2c4e2b122355e # v2
       with: 
-        python-version: "${{{{ vars.AZUREML_NOTEBOOKS_PYTHON_VERSION || '3.13' }}}}"
+        python-version: "{python_version}"
     - name: pip install notebook reqs
       run: pip install -r sdk/python/dev-requirements.txt{mlflow_import}{forecast_import}
     - name: azure login
-      uses: azure/login@v1
+      uses: azure/login@cb79c773a3cfa27f31f25eb3f677781210c9ce3d # v1
       with:
         client-id: ${{{{ secrets.OIDC_AZURE_CLIENT_ID }}}}
         tenant-id: ${{{{ secrets.OIDC_AZURE_TENANT_ID }}}}
